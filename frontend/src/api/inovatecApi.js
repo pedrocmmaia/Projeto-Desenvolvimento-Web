@@ -1,5 +1,3 @@
-// Unico ponto de contato com o backend REST. Todo retorno do backend traz
-// "status" ("sucesso" ou "erro") e, em caso de erro, "mensagem".
 function resolverBaseUrl() {
   const backend = new URLSearchParams(window.location.search).get('backend')
 
@@ -48,7 +46,6 @@ async function chamar(caminho, opcoes = {}) {
 
 const enviar = (metodo, dados) => ({ method: metodo, body: JSON.stringify(dados) })
 
-// Autenticacao: devolve { autenticado: true|false, nome? }.
 export const autenticar = (login, senha) => chamar('/autenticacao', enviar('POST', { login, senha }))
 
 export const trocarSenha = (login, senhaAtual, novaSenha) =>

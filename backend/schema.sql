@@ -1,4 +1,3 @@
--- Cliente: dados do cliente, login (e-mail, unico) e senha (guardada com hash).
 CREATE TABLE IF NOT EXISTS cliente (
   id              BIGSERIAL    PRIMARY KEY,
   login           VARCHAR(150) NOT NULL UNIQUE,
@@ -11,7 +10,6 @@ CREATE TABLE IF NOT EXISTS cliente (
   escolaridade    VARCHAR(30)  NOT NULL
 );
 
--- Servico de TI: chave primaria inteira de autoincremento.
 CREATE TABLE IF NOT EXISTS servico_ti (
   id         SERIAL        PRIMARY KEY,
   nome       VARCHAR(150)  NOT NULL,
@@ -19,7 +17,6 @@ CREATE TABLE IF NOT EXISTS servico_ti (
   prazo_dias INTEGER       NOT NULL CHECK (prazo_dias >= 0)
 );
 
--- Solicitacao de servico de TI: duas chaves estrangeiras (servico e cliente).
 CREATE TABLE IF NOT EXISTS solicitacao_servico (
   id            BIGSERIAL     PRIMARY KEY,
   numero        INTEGER       NOT NULL,
