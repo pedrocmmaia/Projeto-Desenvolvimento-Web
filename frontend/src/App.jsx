@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { AppContext } from './context/AppContext'
 import PaginaInstitucional from './pages/PaginaInstitucional'
 import PaginaLogin from './pages/PaginaLogin'
@@ -50,12 +50,9 @@ export default function App() {
   const paginaAtual = historico[historico.length - 1]
   const Pagina = PAGINAS[paginaAtual]
 
-  useEffect(() => {
-    document.title = TITULOS[paginaAtual]
-  }, [paginaAtual])
-
   return (
     <AppContext.Provider value={contexto}>
+      <title>{TITULOS[paginaAtual]}</title>
       <Pagina />
     </AppContext.Provider>
   )
