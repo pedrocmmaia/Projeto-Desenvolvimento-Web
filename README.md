@@ -1,44 +1,52 @@
-# Inovatec
+# Inovatec AV2 — React + REST + PostgreSQL
 
-### Tecnologia sob medida para o crescimento do seu negócio.
+Estrutura:
 
-Projeto acadêmico de um site para a **Inovatec**, uma empresa fictícia de serviços de tecnologia da informação. A experiência reúne apresentação institucional, cadastro e acesso de clientes e uma área demonstrativa para solicitação de serviços.
+    av2-inovatec/
+      backend/    API REST (Node + Express) + schema.sql
+      frontend/   React (Vite) — as 6 paginas do site
 
-## Acesse o site
+## Como rodar (3 terminais)
 
-### [Abrir Inovatec no GitHub Pages →](https://pedrocmmaia.github.io/Projeto-Desenvolvimento-Web/)
+### 1. Banco (PostgreSQL) — uma vez
+    CREATE USER app WITH PASSWORD 'app123';
+    CREATE DATABASE inovatec OWNER app;
+As tabelas (cliente, servico_ti, solicitacao_servico) sao criadas pelo backend (`backend/schema.sql`)
+e os 6 servicos de TI iniciais sao inseridos se a tabela estiver vazia.
 
-O site abre na página institucional. Para conhecer a área de cliente, crie uma conta em **Cadastrar Cliente** e depois entre em **Login de Clientes**. Após o login, o link **Solicitar Serviços** fica disponível.
+### 2. Backend — porta 8080
+    cd backend
+    npm install
+    npm start
+Outro banco/senha: `DATABASE_URL=postgres://usuario:senha@localhost:5432/inovatec npm start`
 
-## Conheça o projeto
+### 3. Front — porta 5173
+    cd frontend
+    npm install
+    npm run dev
+Abra http://localhost:5173  (o Vite repassa "/api" para http://localhost:8080 — ver `vite.config.js`).
 
-- **Página institucional:** história da empresa, vídeo, galeria de imagens, serviços, fundadores e informações de contato.
-- **Cadastro de clientes:** formulário com validação de e-mail, senha, nome, CPF, data de nascimento e telefone.
-- **Login:** acesso com e-mail e senha cadastrados.
-- **Troca de senha:** alteração após informar a senha atual e validar a nova senha.
-- **Solicitação de serviços:** consulta de solicitações demonstrativas e inclusão de novos serviços com preço e prazo calculados.
+## Roteiro rapido de teste
+1. "Cadastrar Cliente" (CPF valido de teste: 529.982.247-25; senha ex.: Abc@123).
+2. "Login de Clientes" -> aparecem "Solicitar Servicos" e "Cadastrar Servico de TI".
+3. Cadastre um servico, abra "Solicitar Servicos", inclua solicitacoes e clique "Atualizar solicitacoes".
 
-## Executar no computador
+## Endpoints (todos devolvem JSON com "status": "sucesso" | "erro" e "mensagem" em caso de erro)
+| Funcionalidade | Requisicao | Retorno |
+|---|---|---|
+| Autenticacao | POST /api/autenticacao {login, senha} | {autenticado: true/false, nome} |
+| Troca de senha | POST /api/clientes/troca-senha {login, senhaAtual, novaSenha} | {status, mensagem?} |
+| Cadastro de cliente | POST /api/clientes {login, senha, nome, cpf, dataNascimento, telefone, estadoCivil, escolaridade} | {status, mensagem?} |
+| Cadastro de servico | POST /api/servicos {nome, preco, prazo} | {status, mensagem?} |
+| Consulta de servicos | GET /api/servicos | {status, servicos: [{id, nome, preco, prazo}]} |
+| Ler solicitacoes | GET /api/solicitacoes?login=... | {status, solicitacoes: [...]} |
+| Atualizar solicitacoes | PUT /api/solicitacoes {login, solicitacoes: [...]} | {status, mensagem?} |
 
-O projeto não precisa de instalação de dependências. Para executar localmente, abra um terminal na pasta do projeto e rode:
+Usar o SEU backend (Spring Boot etc.): so `frontend/src/api/inovatecApi.js` conhece o backend; mantenha o contrato acima.
 
-```bash
-cd inovatec
-python3 -m http.server 8000
-```
-
-Depois, acesse <http://localhost:8000/> no navegador. Para encerrar o servidor, volte ao terminal e pressione `Control+C`.
-
-Use o endereço `http://localhost` em vez de abrir os arquivos diretamente (`file://`), pois o vídeo incorporado do YouTube precisa que a página seja servida por HTTP.
-
-## Tecnologias
-
-HTML, CSS e JavaScript, sem frameworks. O site usa o armazenamento local do navegador para demonstrar cadastro e sessão. Por isso, as contas ficam no navegador em que foram criadas; não existe banco de dados ou servidor de autenticação. As solicitações de exemplo e as alterações feitas na tabela são demonstrativas e voltam ao estado inicial ao recarregar a página.
-
-O vídeo, as imagens externas e a fonte Poppins dependem de conexão com a internet.
+## Origem do conteudo
+O conteudo e o visual do site (historia, video, galeria, textos, CSS) seguem a versao mais recente do projeto
+"Projeto-Desenvolvimento-Web" (HTML/CSS/JS), agora reescrita em React com backend e banco de dados.
 
 ## Equipe
-
-**Pedro Maia** e **Gabriel Abreu**
-
-Sistemas de Informação — CESAR School
+**Pedro Maia** e **Gabriel Abreu** — Sistemas de Informacao, CESAR School.
