@@ -1,13 +1,31 @@
 // Unico ponto de contato com o backend REST. Todo retorno do backend traz
 // "status" ("sucesso" ou "erro") e, em caso de erro, "mensagem".
-const BASE_URL = import.meta.env.VITE_API_URL ?? '/api'
+function resolverBaseUrl() {
+  const backend = new URLSearchParams(window.location.search).get('backend')
+
+  if (backend === 'spring') {
+    sessionStorage.setItem('backend_ativo', 'spring')
+    return 'http://localhost:8081/api'
+  }
+
+  if (backend === 'node') {
+    sessionStorage.setItem('backend_ativo', 'node')
+    return 'http://localhost:8080/api'
+  }
+
+  const backendAtivo = sessionStorage.getItem('backend_ativo')
+  if (backendAtivo === 'spring') return 'http://localhost:8081/api'
+  if (backendAtivo === 'node') return 'http://localhost:8080/api'
+
+  return import.meta.env.VITE_API_URL ?? '/api'
+}
 
 const MENSAGEM_SEM_SERVIDOR = 'Não foi possível comunicar com o servidor. Verifique se o backend está no ar.'
 
 async function chamar(caminho, opcoes = {}) {
   let resposta
   try {
-    resposta = await fetch(BASE_URL + caminho, {
+    resposta = await fetch(resolverBaseUrl() + caminho, {
       headers: { 'Content-Type': 'application/json' },
       ...opcoes,
     })
